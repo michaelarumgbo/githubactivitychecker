@@ -1,0 +1,17 @@
+{
+  "name": "micheal-pockedex",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "bin": {
+    "github-activity": "index.js"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "yargs": "^18.2.1"
+  }
+}
