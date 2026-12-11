@@ -1,21 +1,9 @@
 #!/usr/bin/env node
 
-// import yargs from "yargs";
-// const { argv } = yargs(process.argv);
-
-// const printFiveMoves = async (pokemonName) => {
-//   const response = await fetch(
-//     `https://pokeapi.co/api/v2/pokemon/${pokemonName}`,
-//   );
-
-//   const pokemon = await response.json();
-//   const moves = pokemon.moves.map(({ move }) => move.name);
-//   console.log(moves.slice(0, 5));
-// };
-
-// printFiveMoves(argv.pokemon);
-
 const username = process.argv[2];
+if (!username) {
+  throw new Error("Enter a username");
+}
 
 const response = await fetch(`https://api.github.com/users/${username}/events`);
 
@@ -29,7 +17,7 @@ if (response.status == 200) {
   }
 } else {
   if (response.status === 404) {
-    console.log("Enter a valid user name");
+    console.log("Enter a valid username");
   } else {
     console.log(await response.json());
     console.log(response.status);
